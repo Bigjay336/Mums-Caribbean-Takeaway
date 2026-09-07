@@ -1,0 +1,46 @@
+@import "tailwindcss";
+
+:root {
+  /* Deep green base — the site's default "night" surface */
+  --color-ink: #0c1a12;
+  --color-ink-soft: #142a1c;
+  --color-cream: #fbf3e3;
+
+  /* Bold warm accents */
+  --color-jerk-red: #d0322a;
+  --color-jerk-red-dark: #9c1f1a;
+  --color-mango: #f2872e;
+  --color-mango-light: #ffb35c;
+  --color-gold: #e0a527;
+
+  --background: var(--color-cream);
+  --foreground: var(--color-ink);
+}
+
+@theme inline {
+  --color-background: var(--background);
+  --color-foreground: var(--foreground);
+
+  --color-ink: var(--color-ink);
+  --color-ink-soft: var(--color-ink-soft);
+  --color-cream: var(--color-cream);
+  --color-jerk-red: var(--color-jerk-red);
+  --color-jerk-red-dark: var(--color-jerk-red-dark);
+  --color-mango: var(--color-mango);
+  --color-mango-light: var(--color-mango-light);
+  --color-gold: var(--color-gold);
+
+  --font-display: var(--font-fraunces);
+  --font-sans: var(--font-inter);
+}
+
+body {
+  background: var(--background);
+  color: var(--foreground);
+  font-family: var(--font-sans), ui-sans-serif, system-ui, sans-serif;
+}
+
+::selection {
+  background: var(--color-mango);
+  color: var(--color-ink);
+}
