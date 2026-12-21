@@ -1,17 +1,18 @@
 import { cookies } from "next/headers";
 import { eq } from "drizzle-orm";
 import { getDb } from "@/db/client";
-import { sessions, customers, adminUsers } from "@/db/schema";
+import { sessions, customers, adminUsers, staffUsers } from "@/db/schema";
 
 const SESSION_COOKIE = "session";
 const SESSION_DURATION_MS = 1000 * 60 * 60 * 24 * 30; // 30 days
 const RENEW_THRESHOLD_MS = 1000 * 60 * 60 * 24 * 15; // renew if <15d left
 
-export type UserType = "customer" | "admin";
+export type UserType = "customer" | "admin" | "staff";
 
 export type SessionUser =
   | { type: "customer"; id: string; name: string; email: string; pointsBalance: number }
-  | { type: "admin"; id: string; name: string; email: string };
+  | { type: "admin"; id: string; name: string; email: string }
+  | { type: "staff"; id: string; name: string; role: "manager" | "driver" };
 
 function toHex(bytes: ArrayBuffer) {
   return Array.from(new Uint8Array(bytes))
@@ -114,6 +115,22 @@ export async function getSessionUser(): Promise<SessionUser | null> {
     return { type: "admin", id: admin.id, name: admin.name, email: admin.email };
   }
 
+  if (session.userType === "staff") {
+    const [staff] = await db
+      .select()
+      .from(staffUsers)
+      .where(eq(staffUsers.id, session.userId))
+      .limit(1);
+    // Deactivated staff lose access immediately, even with a live session.
+    if (!staff || !staff.active) return null;
+    return {
+      type: "staff",
+      id: staff.id,
+      name: staff.name,
+      role: staff.role === "manager" ? "manager" : "driver",
+    };
+  }
+
   const [customer] = await db
     .select()
     .from(customers)
@@ -143,6 +160,23 @@ export async function requireCustomer(): Promise<Extract<SessionUser, { type: "c
     throw new AuthError("Sign in required");
   }
   return user;
+}
+
+export type StaffAccess = { id: string; name: string; role: "manager" | "driver" };
+
+// Anyone allowed into the staff area: a staff login (manager or driver) or the
+// owner's existing admin login (treated as a manager).
+export async function requireStaff(): Promise<StaffAccess> {
+  const user = await getSessionUser();
+  if (user?.type === "staff") return { id: user.id, name: user.name, role: user.role };
+  if (user?.type === "admin") return { id: user.id, name: user.name, role: "manager" };
+  throw new AuthError("Staff sign-in required");
+}
+
+export async function requireStaffManager(): Promise<StaffAccess> {
+  const staff = await requireStaff();
+  if (staff.role !== "manager") throw new AuthError("Manager access required");
+  return staff;
 }
 
 export class AuthError extends Error {}

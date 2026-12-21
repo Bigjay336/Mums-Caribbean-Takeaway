@@ -3,6 +3,7 @@ import {
   sqliteTable,
   text,
   integer,
+  real,
   uniqueIndex,
   index,
 } from "drizzle-orm/sqlite-core";
@@ -202,4 +203,53 @@ export const loyaltyTransactions = sqliteTable(
     ...timestamps,
   },
   (table) => [index("loyalty_customer_id_idx").on(table.customerId)]
+);
+
+// ---------------------------------------------------------------------------
+// Staff area: pick-up list + stock tracking (managers and delivery drivers)
+// ---------------------------------------------------------------------------
+
+export const staffUsers = sqliteTable("staff_users", {
+  id: id(),
+  name: text("name").notNull(),
+  nameKey: text("name_key").notNull().unique(), // lowercased name, used to sign in
+  role: text("role").notNull().default("driver"), // "manager" | "driver"
+  pinHash: text("pin_hash").notNull(),
+  active: integer("active", { mode: "boolean" }).notNull().default(true),
+  failedAttempts: integer("failed_attempts").notNull().default(0),
+  lockedUntil: integer("locked_until").notNull().default(0), // epoch ms
+  ...timestamps,
+});
+
+export const stockItems = sqliteTable("stock_items", {
+  id: id(),
+  name: text("name").notNull(),
+  detail: text("detail").notNull().default(""), // pack size, product code
+  location: text("location").notNull().default(""), // shop to collect from
+  address: text("address").notNull().default(""),
+  aisle: text("aisle").notNull().default(""),
+  unit: text("unit").notNull().default(""),
+  stock: real("stock").notNull().default(0),
+  lowAt: real("low_at").notNull().default(1),
+  reorderQty: real("reorder_qty").notNull().default(1),
+  status: text("status").notNull().default("ok"), // "ok" | "low" | "out"
+  qtyNeeded: real("qty_needed").notNull().default(0),
+  note: text("note").notNull().default(""),
+  updatedAt: integer("updated_at").notNull(), // epoch ms
+  updatedBy: text("updated_by").notNull().default(""),
+  ...timestamps,
+});
+
+export const stockActivity = sqliteTable(
+  "stock_activity",
+  {
+    id: id(),
+    type: text("type").notNull(), // out | low | restocked | blocked | added
+    itemId: text("item_id").notNull(),
+    itemName: text("item_name").notNull(),
+    text: text("text").notNull(),
+    byName: text("by_name").notNull(),
+    at: integer("at").notNull(), // epoch ms
+  },
+  (table) => [index("stock_activity_at_idx").on(table.at)]
 );

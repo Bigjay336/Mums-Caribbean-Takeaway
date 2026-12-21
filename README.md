@@ -120,3 +120,21 @@ Point Cloudflare DNS / a custom domain at the Worker, then visit
 | `npm run db:migrate:local` / `:remote` | Apply migrations |
 | `npm run db:seed:local` / `:remote` | Load `scripts/seed.sql` |
 | `npm run cf:typegen` | Regenerate `cloudflare-env.d.ts` after changing `wrangler.jsonc` |
+
+## Staff area (`/staff`)
+
+A pick-up and stock list for managers and delivery drivers. It is not linked
+from the public site, is excluded in `robots.txt` and marked `noindex`.
+
+- **Sign in:** `/staff/login` with a name and a 6-digit PIN. The owner's
+  existing admin login (`/admin/login`) also works and counts as a manager.
+- **Roles:** managers add/edit/delete items and manage the team (Team tab);
+  drivers and managers can mark items out / low / restocked / couldn't-get.
+- **Safety:** every `/api/staff/*` route checks the session on the server. PINs
+  are stored hashed (PBKDF2, same as passwords), five wrong tries lock that
+  account for 15 minutes, and switching someone off signs them out at once.
+- **Deploy:** `npm run db:migrate:remote` (adds `staff_users`, `stock_items`,
+  `stock_activity`), then `npm run cf:deploy`. Sign in as the owner, open
+  `/staff`, Team tab, add the drivers.
+- **Starting stock list:** keep seed data out of this public repo; apply it
+  from a local file with `wrangler d1 execute ... --file=./seed-stock.sql`.

@@ -8,6 +8,13 @@
       "when": 1788792998236,
       "tag": "0000_giant_gateway",
       "breakpoints": true
+    },
+    {
+      "idx": 1,
+      "version": "6",
+      "when": 1797865134642,
+      "tag": "0001_cultured_falcon",
+      "breakpoints": true
     }
   ]
 }

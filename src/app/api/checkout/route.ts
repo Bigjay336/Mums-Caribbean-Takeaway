@@ -81,7 +81,7 @@ export async function POST(req: NextRequest) {
       mode: "payment",
       line_items: lineItems,
       discounts,
-      customer_email: body.guestEmail ?? user?.email,
+      customer_email: body.guestEmail ?? (user && "email" in user ? user.email : undefined),
       success_url: `${siteUrl}/orders/${order.id}?session_id={CHECKOUT_SESSION_ID}`,
       cancel_url: `${siteUrl}/checkout?cancelled=1`,
       metadata: { orderId: order.id },
