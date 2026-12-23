@@ -25,13 +25,9 @@
       "bucket_name": "mums-caribbean-takeaway-images"
     }
   ],
-  // Non-secret defaults for local/dev typing. In production, set real
-  // values with `wrangler secret put <NAME>` — secrets override these.
-  "vars": {
-    "SITE_URL": "http://localhost:3000",
-    "STRIPE_SECRET_KEY": "",
-    "STRIPE_PUBLISHABLE_KEY": "",
-    "STRIPE_WEBHOOK_SECRET": "",
-    "ADMIN_SETUP_KEY": "dev-only-admin-setup-key-change-me"
-  }
+  // Dashboard-set variables and secrets (SITE_URL, STRIPE_SECRET_KEY,
+  // STRIPE_PUBLISHABLE_KEY, STRIPE_WEBHOOK_SECRET, ADMIN_SETUP_KEY) are kept
+  // across deploys. Never put real or default values for them in this file:
+  // the repo is public. For local dev, copy .dev.vars.example to .dev.vars.
+  "keep_vars": true
 }

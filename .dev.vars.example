@@ -1,12 +1,9 @@
 # Copy this file to `.dev.vars` for local development (`.dev.vars` is
 # gitignored). These override the placeholder values in wrangler.jsonc.
 #
-# In production, set the real values with:
-#   wrangler secret put STRIPE_SECRET_KEY
-#   wrangler secret put STRIPE_WEBHOOK_SECRET
-#   wrangler secret put ADMIN_SETUP_KEY
-# (STRIPE_PUBLISHABLE_KEY and SITE_URL are not secret — set them directly
-# in wrangler.jsonc's "vars" for production.)
+# In production, set these in the Cloudflare dashboard (Worker > Settings >
+# Variables and Secrets). wrangler.jsonc has keep_vars on, so they persist.
+# ADMIN_SETUP_KEY, STRIPE_SECRET_KEY and STRIPE_WEBHOOK_SECRET must be Secrets.
 
 SITE_URL=http://localhost:3000
 STRIPE_SECRET_KEY=sk_test_...
