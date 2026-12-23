@@ -1,5 +1,6 @@
 "use client";
 
+import { AddToPhone } from "@/components/staff/add-to-phone";
 import { useCallback, useEffect, useMemo, useRef, useState } from "react";
 import { useRouter } from "next/navigation";
 
@@ -259,7 +260,14 @@ export function StaffApp() {
             onEdit={editSheet}
           />
         )}
-        {loaded && tab === "log" && <LogList activity={activity} />}
+        {loaded && tab === "log" && (
+          <>
+            <LogList activity={activity} />
+            <div className="mt-6">
+              <AddToPhone />
+            </div>
+          </>
+        )}
         {loaded && tab === "team" && isManager && <Team myName={me?.name ?? ""} />}
       </main>
 

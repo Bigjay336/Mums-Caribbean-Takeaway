@@ -2,6 +2,7 @@
 
 import { useState } from "react";
 import { useRouter } from "next/navigation";
+import { AddToPhone } from "@/components/staff/add-to-phone";
 
 export default function StaffLoginPage() {
   const router = useRouter();
@@ -64,6 +65,9 @@ export default function StaffLoginPage() {
         >
           {busy ? "Signing in…" : "Sign in"}
         </button>
+        <div className="mt-6">
+          <AddToPhone />
+        </div>
       </form>
     </div>
   );
