@@ -15,7 +15,7 @@
     {
       "binding": "DB",
       "database_name": "mums-caribbean-takeaway-db",
-      "database_id": "REPLACE_WITH_D1_DATABASE_ID",
+      "database_id": "3de8307e-231e-48fe-8308-780eaab198bd",
       "migrations_dir": "migrations"
     }
   ],
