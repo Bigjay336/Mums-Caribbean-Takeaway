@@ -4,7 +4,8 @@
 // recommend now that the `lucia` package itself is deprecated in favor of
 // rolling a thin session layer directly on top of your database.
 
-const ITERATIONS = 210_000;
+// Cloudflare Workers rejects PBKDF2 iteration counts above 100,000.
+const ITERATIONS = 100_000;
 const KEY_LENGTH = 32; // bytes
 const SALT_LENGTH = 16; // bytes
 

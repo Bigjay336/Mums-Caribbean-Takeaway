@@ -12,7 +12,7 @@ const LOCK_MS = 15 * 60 * 1000;
 
 // Valid-format hash of nothing: verified against when the name is unknown so
 // a wrong name and a wrong PIN take about the same time.
-const DUMMY_HASH = `pbkdf2$210000$${"0".repeat(32)}$${"0".repeat(64)}`;
+const DUMMY_HASH = `pbkdf2$100000$${"0".repeat(32)}$${"0".repeat(64)}`;
 
 const schema = z.object({
   name: z.string().trim().min(1).max(60),
