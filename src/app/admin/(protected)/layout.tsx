@@ -24,6 +24,12 @@ export default async function AdminProtectedLayout({ children }: { children: Rea
           >
             Menu builder
           </Link>
+          <Link
+            href="/staff"
+            className="rounded-lg px-3 py-2 text-sm font-semibold text-cream/80 hover:bg-cream/5 hover:text-mango"
+          >
+            Staff stock
+          </Link>
         </nav>
         <div className="mt-auto space-y-2">
           <div className="text-xs text-cream/40">{user.email}</div>
