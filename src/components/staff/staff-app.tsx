@@ -22,6 +22,15 @@ type Item = {
   updatedBy: string;
 };
 type Activity = { id: string; type: string; text: string; byName: string; at: number };
+// "1 packs" -> "1 pack": units are stored in the plural, so singularise for a count of exactly 1.
+function unitFor(count: number, unit: string) {
+  if (count !== 1 || !unit) return unit;
+  if (/(boxes|sacks|cases|packs|bags|drums|cans|blocks|bottles|cartons)$/i.test(unit)) {
+    return unit.replace(/boxes$/i, "box").replace(/s$/i, "");
+  }
+  return unit;
+}
+
 type Me = { name: string; role: "manager" | "driver" };
 type Member = { id: string; name: string; role: "manager" | "driver"; active: boolean; locked: boolean };
 type Tab = "pick" | "stock" | "log" | "team";
@@ -302,8 +311,8 @@ function ItemCard({ item, mode, children }: { item: Item; mode: "pick" | "stock"
           {item.detail && <div className="text-sm text-ink/60">{item.detail}</div>}
           <div className="text-sm text-ink/60">
             {mode === "pick"
-              ? `Need about ${qty} ${item.unit} · ${item.stock} ${item.unit} in stock`
-              : `${item.stock} ${item.unit} in stock${item.location ? " · " + item.location : ""}`}
+              ? `Need about ${qty} ${unitFor(qty, item.unit)} · ${item.stock} ${unitFor(item.stock, item.unit)} in stock`
+              : `${item.stock} ${unitFor(item.stock, item.unit)} in stock${item.location ? " · " + item.location : ""}`}
           </div>
         </div>
         <Badge status={item.status} />
